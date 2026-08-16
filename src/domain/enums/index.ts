@@ -1,0 +1,70 @@
+export enum UserType {
+  CUSTOMER = 'CUSTOMER',
+  DRIVER = 'DRIVER',
+  MERCHANT = 'MERCHANT',
+  ADMIN = 'ADMIN',
+  OPERATIONS = 'OPERATIONS',
+  SUPPORT = 'SUPPORT',
+}
+
+export enum UserStatus {
+  PENDING_VERIFICATION = 'PENDING_VERIFICATION',
+  ACTIVE = 'ACTIVE',
+  INACTIVE = 'INACTIVE',
+  SUSPENDED = 'SUSPENDED',
+}
+
+export enum Role {
+  CUSTOMER = 'CUSTOMER',
+  DRIVER = 'DRIVER',
+  MERCHANT = 'MERCHANT',
+  ADMIN = 'ADMIN',
+  OPERATIONS = 'OPERATIONS',
+  SUPPORT = 'SUPPORT',
+}
+
+export enum Permission {
+  USERS_READ = 'users.read',
+  USERS_CREATE = 'users.create',
+  USERS_UPDATE = 'users.update',
+  USERS_DELETE = 'users.delete',
+
+  ORDERS_READ = 'orders.read',
+  ORDERS_CREATE = 'orders.create',
+  ORDERS_UPDATE = 'orders.update',
+  ORDERS_CANCEL = 'orders.cancel',
+
+  SHIPMENTS_READ = 'shipments.read',
+  SHIPMENTS_CREATE = 'shipments.create',
+  SHIPMENTS_UPDATE = 'shipments.update',
+
+  DRIVERS_READ = 'drivers.read',
+  DRIVERS_MANAGE = 'drivers.manage',
+  DRIVERS_ASSIGN = 'drivers.assign',
+
+  MERCHANTS_READ = 'merchants.read',
+  MERCHANTS_MANAGE = 'merchants.manage',
+
+  PAYMENTS_READ = 'payments.read',
+  PAYMENTS_MANAGE = 'payments.manage',
+}
+
+export enum AuditAction {
+  USER_REGISTERED = 'USER_REGISTERED',
+  LOGIN_SUCCESS = 'LOGIN_SUCCESS',
+  LOGIN_FAILED = 'LOGIN_FAILED',
+  LOGOUT = 'LOGOUT',
+  PASSWORD_RESET_REQUESTED = 'PASSWORD_RESET_REQUESTED',
+  PASSWORD_RESET_COMPLETED = 'PASSWORD_RESET_COMPLETED',
+  EMAIL_VERIFIED = 'EMAIL_VERIFIED',
+
+  USER_CREATED = 'USER_CREATED',
+  USER_UPDATED = 'USER_UPDATED',
+  USER_DELETED = 'USER_DELETED',
+
+  USER_ACTIVATED = 'USER_ACTIVATED',
+  USER_DEACTIVATED = 'USER_DEACTIVATED',
+
+  ROLE_ASSIGNED = 'ROLE_ASSIGNED',
+  ROLE_REMOVED = 'ROLE_REMOVED',
+}

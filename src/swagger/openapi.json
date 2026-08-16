@@ -1,0 +1,168 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Logistics Auth Backend Microservice API",
+    "description": "Production-Ready Independent Auth & Identity Backend Microservice integrated with Keycloak, PostgreSQL, Prisma, and Redis.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Local Development Server"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "ApiResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean" },
+          "data": { "type": "object" },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "requestId": { "type": "string" },
+              "timestamp": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      },
+      "ApiErrorResponse": {
+        "type": "object",
+        "properties": {
+          "success": { "type": "boolean", "example": false },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": { "type": "string", "example": "INVALID_CREDENTIALS" },
+              "message": { "type": "string", "example": "Invalid username or password" },
+              "details": { "type": "object", "nullable": true }
+            }
+          },
+          "meta": {
+            "type": "object",
+            "properties": {
+              "requestId": { "type": "string" },
+              "timestamp": { "type": "string" }
+            }
+          }
+        }
+      },
+      "RegisterRequest": {
+        "type": "object",
+        "required": ["email", "password", "firstName", "lastName", "phone", "userType"],
+        "properties": {
+          "email": { "type": "string", "format": "email", "example": "driver1@logistics.com" },
+          "password": { "type": "string", "format": "password", "example": "SecurePass123!" },
+          "firstName": { "type": "string", "example": "Ahmed" },
+          "lastName": { "type": "string", "example": "Hassan" },
+          "phone": { "type": "string", "example": "+201001234567" },
+          "userType": { "type": "string", "enum": ["CUSTOMER", "DRIVER", "MERCHANT", "ADMIN", "OPERATIONS", "SUPPORT"], "example": "DRIVER" }
+        }
+      },
+      "LoginRequest": {
+        "type": "object",
+        "required": ["username", "password"],
+        "properties": {
+          "username": { "type": "string", "example": "driver1@logistics.com" },
+          "password": { "type": "string", "format": "password", "example": "SecurePass123!" }
+        }
+      },
+      "RefreshTokenRequest": {
+        "type": "object",
+        "required": ["refreshToken"],
+        "properties": {
+          "refreshToken": { "type": "string" }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Service basic health status",
+        "responses": { "200": { "description": "Service is healthy" } }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "summary": "Check deep service readiness (PostgreSQL & Keycloak)",
+        "responses": { "200": { "description": "Service dependencies ready" }, "503": { "description": "Service dependencies unavailable" } }
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "summary": "Register a new user profile and Keycloak identity",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RegisterRequest" } } }
+        },
+        "responses": {
+          "201": { "description": "User profile created successfully" },
+          "400": { "description": "Validation error" },
+          "409": { "description": "User already exists" }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "summary": "Authenticate user with Keycloak and return access/refresh tokens",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/LoginRequest" } } }
+        },
+        "responses": {
+          "200": { "description": "Tokens issued successfully" },
+          "401": { "description": "Invalid credentials" }
+        }
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "summary": "Refresh Keycloak JWT access token",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RefreshTokenRequest" } } }
+        },
+        "responses": {
+          "200": { "description": "Tokens refreshed" },
+          "401": { "description": "Invalid refresh token" }
+        }
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "summary": "Get authenticated user profile and roles",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "User profile retrieved" },
+          "401": { "description": "Unauthorized" }
+        }
+      }
+    },
+    "/api/v1/users": {
+      "get": {
+        "summary": "List user profiles with filtering and pagination",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "userType", "in": "query", "schema": { "type": "string" } },
+          { "name": "status", "in": "query", "schema": { "type": "string" } },
+          { "name": "search", "in": "query", "schema": { "type": "string" } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "default": 1 } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 20 } }
+        ],
+        "responses": {
+          "200": { "description": "User list retrieved" },
+          "403": { "description": "Forbidden" }
+        }
+      }
+    }
+  }
+}

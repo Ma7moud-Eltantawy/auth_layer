@@ -1,0 +1,11 @@
+process.env.NODE_ENV = 'test';
+process.env.PORT = '3000';
+process.env.DATABASE_URL = 'postgresql://auth_user:auth_password@localhost:5432/auth_db?schema=public';
+process.env.KEYCLOAK_BASE_URL = 'http://localhost:8080';
+process.env.KEYCLOAK_REALM = 'logistics';
+process.env.KEYCLOAK_CLIENT_ID = 'auth-service';
+process.env.KEYCLOAK_CLIENT_SECRET = 'logistics-auth-client-secret-12345';
+process.env.REDIS_URL = 'redis://localhost:6379';
+process.env.JWT_ISSUER = 'http://localhost:8080/realms/logistics';
+process.env.JWT_AUDIENCE = 'account';
+process.env.LOG_LEVEL = 'error';
